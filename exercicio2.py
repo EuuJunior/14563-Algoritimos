@@ -1,4 +1,4 @@
-# fazendo exercicio dois do pdf que o professor lucas mandou
+# 
 
 
 print("Comparador de palavras:")
