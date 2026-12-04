@@ -7,9 +7,24 @@ alunos.append("THOR")
 alunos.append("HULK")
 alunos.append("WOLVERINE")
 
+notasAlunos=[]
+notasAlunos.append({7,8,9})
+notasAlunos.append({6,8,7})
+notasAlunos.append({5,9,9})
+
 def cadastrar():
     aluno = input("Digite o nome do aluno:")
-    alunos.append(aluno.upper()) #upper força que todas as letras fiquem maiusculas
+    if aluno.isalpha():
+        alunos.append(aluno.upper()) #upper força que todas as letras fiquem maiusculas
+        notas = []
+        for i in range(3):
+            nota = float(input(f"Digite a{i+1}ª nota: "))
+            notas.append(nota)
+
+        notasAlunos.append(notas)
+    else:
+        print("Era esperado um nome!")
+    
 def listar():
     if len(alunos)==0:
         print("Alunos não cadastrados")
@@ -17,6 +32,15 @@ def listar():
     else:
         for i in range(len(alunos)):
             print(f"{i+1}º - {alunos[i]}")
+            print(f"Notas: {notasAlunos[i]}")
+            for j in range(3):
+                print(f"{j+1}ª nota: {notasAlunos[i][j]}")
+            media = sum(notasAlunos[i]) / 3
+            print(f"Sua média foi: {media:.2f}")
+            if media >= 7:
+                print("Situação: Aprovado")
+            else:
+                print("Situação: Reprovado")
 
 
 
@@ -40,15 +64,33 @@ def editar():
         return
     else:
         listar()
-        indice = int(input("Digite o número do aluno"))
+        try:
+            indice = int(input("Digite o número do aluno"))
+        except ValueError:
+            print("Opção inválida! Tente novamente!")
+            return
+        if indice < 1 or indice > len(alunos):
+            print("Aluno não encontrado! Tente novamente!")
+            return
+        
+        
         print("Sua escolha foi {alunos[indice-1]}")
-        confirma = int(input("Deseja realmente atualizar o aluno? \n1-sim \n2-não\nDigite aqui:"))
+        try:
+
+            confirma = int(input("Deseja realmente atualizar o aluno? \n1-sim \n2-não\nDigite aqui:"))
+        except ValueError:
+            print("Opção inválida! Tente novamente!")
+            return
+        
         if confirma == 1:
             aluno = input("digite o nome do aluno: ")
             alunos[indice-1] = aluno.upper()
-            
+        elif confirma == 2:
+            print("Atualização cancelada!")
+
         else:
-            print("atualização cancelada!")
+            print("Opção inválida! Tente novamente!")
+            return
 
 def deletar():
     if len(alunos)==0:
@@ -63,6 +105,7 @@ def deletar():
             alunos.remove(alunos[indice-1])
         else:
             print("Remover cancelado!")
+
         
 
 
