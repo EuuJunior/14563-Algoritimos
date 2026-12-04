@@ -8,9 +8,9 @@ alunos.append("HULK")
 alunos.append("WOLVERINE")
 
 notasAlunos=[]
-notasAlunos.append({7,8,9})
-notasAlunos.append({6,8,7})
-notasAlunos.append({5,9,9})
+notasAlunos.append([7,8,9])
+notasAlunos.append([6,8,7])
+notasAlunos.append([5,9,9])
 
 def cadastrar():
     aluno = input("Digite o nome do aluno:")
@@ -41,7 +41,6 @@ def listar():
                 print("Situação: Aprovado")
             else:
                 print("Situação: Reprovado")
-
 
 
 
